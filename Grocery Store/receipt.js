@@ -43,6 +43,23 @@ function calculateTotal(items) {
 
 }
 
+// used AI for this because I wanted to make categorizing flexible
+function separateItemsByCategory(items) {
+  const groups = {};
+
+  for (const obj of items) {
+    const category = obj.category;
+
+    if (!groups[category]) {
+      groups[category] = [];
+    }
+
+    groups[category].push(obj);
+  }
+
+  return Object.values(groups);
+}
+/* Replaced by separateItemsByCategory
 function sortByCategory(items) {
   let foodArray = [];
   let clothingArray = [];
@@ -60,6 +77,7 @@ function sortByCategory(items) {
 
   return [foodArray, clothingArray, electronicsArray];
 }
+*/
 
 function sortAlphabetically(array) {
   return array.sort((a,b) => a.name.localeCompare(b.name));
@@ -68,7 +86,7 @@ function sortAlphabetically(array) {
 function outputArray(array) {
   console.log(array[0].category);
   array.forEach((a) => {
-    console.log(`${a.name} x ${a.quantity} @ $${a.price} each = $${(a.quantity * a.price).toFixed(2)}`);
+    console.log(`${a.name} x ${a.quantity} @ $${a.price.toFixed(2)} each = $${(a.quantity * a.price).toFixed(2)}`);
   });
   console.log();
 }
@@ -78,6 +96,7 @@ function output(label, value) {
 }
 
 function main() {
+  /* 
   let [foodArray, clothingArray, electronicsArray] = sortByCategory(items);
   foodArray = sortAlphabetically(foodArray);
   clothingArray = sortAlphabetically(clothingArray);
@@ -86,6 +105,13 @@ function main() {
   outputArray(foodArray);
   outputArray(clothingArray);
   outputArray(electronicsArray);
+  */
+
+  categorizedArray = separateItemsByCategory(items);
+  for (arr of categorizedArray) {
+    arr = sortAlphabetically(arr);
+    outputArray(arr)
+  }
 
   output("Subtotal", calculateSubtotal(items));
   output("Tax", calculateTax(items));
