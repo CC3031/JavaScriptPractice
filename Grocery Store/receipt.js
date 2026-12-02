@@ -7,7 +7,7 @@ const items = [
   { name: "Headphones", category: "Electronics", quantity: 1, price: 100.00 }
 ];
 
-const TAX_RATE = 0.085;
+const TAX_RATE = 0.07;
 
 function calculateSubtotal(items) {
   let subtotal = 0;
@@ -73,7 +73,11 @@ function outputArray(array) {
   console.log();
 }
 
-function output() {
+function output(label, value) {
+  console.log(`${label}: $${value.toFixed(2)}`);
+}
+
+function main() {
   let [foodArray, clothingArray, electronicsArray] = sortByCategory(items);
   foodArray = sortAlphabetically(foodArray);
   clothingArray = sortAlphabetically(clothingArray);
@@ -83,13 +87,12 @@ function output() {
   outputArray(clothingArray);
   outputArray(electronicsArray);
 
-
-  console.log("Subtotal:", calculateSubtotal(items).toFixed(2));
-  console.log("Tax:", calculateTax(items).toFixed(2));
-  console.log("Total:", calculateTotal(items));
+  output("Subtotal", calculateSubtotal(items));
+  output("Tax", calculateTax(items));
+  output("Total", calculateTotal(items));
 }
 
-output();
+main();
 
 module.exports = {
     calculateSubtotal,

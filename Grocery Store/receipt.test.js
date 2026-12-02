@@ -19,10 +19,10 @@ describe("Receipt calculations", () => {
   });
 
   test("does not charge tax on food items", () => {
-    expect(calculateTax(items)).toBe(15.73);
+    expect(calculateTax(items)).toBe(12.95);
   });
 
   test("calculates total correctly", () => {
-    expect(calculateTotal(items)).toBe(206.73);
+    expect(calculateTotal(items)).toBe(203.95);
   });
 });
