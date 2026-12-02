@@ -43,9 +43,53 @@ function calculateTotal(items) {
 
 }
 
-console.log("Subtotal:", calculateSubtotal(items).toFixed(2));
-console.log("Tax:", calculateTax(items).toFixed(2));
-console.log("Total:", calculateTotal(items));
+function sortByCategory(items) {
+  let foodArray = [];
+  let clothingArray = [];
+  let electronicsArray = [];
+
+  for(x=0; x<=items.length - 1; x++) {
+    if (items[x].category == "Food") {
+      foodArray.push(items[x]);
+    } else if (items[x].category == "Clothing") {
+      clothingArray.push(items[x]);
+    } else if (items[x].category == "Electronics") {
+      electronicsArray.push(items[x]);
+    }
+  }
+
+  return [foodArray, clothingArray, electronicsArray];
+}
+
+function sortAlphabetically(array) {
+  return array.sort((a,b) => a.name.localeCompare(b.name));
+}
+
+function outputArray(array) {
+  console.log(array[0].category);
+  array.forEach((a) => {
+    console.log(`${a.name} x ${a.quantity} @ $${a.price} each = $${(a.quantity * a.price).toFixed(2)}`);
+  });
+  console.log();
+}
+
+function output() {
+  let [foodArray, clothingArray, electronicsArray] = sortByCategory(items);
+  foodArray = sortAlphabetically(foodArray);
+  clothingArray = sortAlphabetically(clothingArray);
+  electronicsArray = sortAlphabetically(electronicsArray);
+
+  outputArray(foodArray);
+  outputArray(clothingArray);
+  outputArray(electronicsArray);
+
+
+  console.log("Subtotal:", calculateSubtotal(items).toFixed(2));
+  console.log("Tax:", calculateTax(items).toFixed(2));
+  console.log("Total:", calculateTotal(items));
+}
+
+output();
 
 module.exports = {
     calculateSubtotal,

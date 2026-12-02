@@ -1,4 +1,4 @@
-
+// run with npx jest (or whichever framework you're using)
 const {
   calculateSubtotal,
   calculateTax,
